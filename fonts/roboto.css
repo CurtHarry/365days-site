@@ -1,0 +1,7 @@
+/* Roboto, the one font for all 365 Days: Growth material outside the app
+   (Curtis, 2026-12-01). Served from this site, never from Google, so no
+   visitor data goes anywhere else. Apache License 2.0: fonts/LICENSE.txt. */
+@font-face { font-family: Roboto; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/Roboto-Regular.woff2) format("woff2"); }
+@font-face { font-family: Roboto; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/Roboto-Italic.woff2) format("woff2"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/Roboto-Medium.woff2) format("woff2"); }
+@font-face { font-family: Roboto; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/Roboto-Bold.woff2) format("woff2"); }
