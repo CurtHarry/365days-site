@@ -14,7 +14,9 @@
          font: 18px/1.6 Roboto, sans-serif; }
   main { max-width: 640px; margin: 0 auto; padding: 64px 16px; text-align: center; }
   .logo { width: 128px; height: 128px; border-radius: 28px; display: block; margin: 0 auto 16px; }
-  h1 { font-size: 2.2em; margin-bottom: 0.2em; }
+  .name { font-size: 1.3em; font-weight: 700; color: var(--text); margin: 0 0 8px; }
+  h1 { font-size: clamp(1.5em, 7.5vw, 2.2em); line-height: 1.25; margin: 0 0 0.4em; }
+  h1 span { display: block; }
   p { color: var(--muted); }
   a { color: var(--link); }
   .store { display: inline-block; margin: 24px 0; padding: 12px 24px; border-radius: 10px;
@@ -27,7 +29,8 @@
 <body>
 <main>
   <img class="logo" src="/logo.png" width="128" height="128" alt="365 Days: Growth app icon">
-  <h1>365 Days: Growth</h1>
+  <p class="name">365 Days: Growth</p>
+  <h1><span>A little wisdom every day.</span> <span>A lifetime of growth.</span></h1>
   <p>One saying a day to help you grow, with goals you can track and widgets for your home screen.</p>
   <a class="store" href="https://play.google.com/store/apps/details?id=com.wealth.days365">Get it on Google Play</a>
   <footer><a href="/privacy/">Privacy policy</a></footer>
