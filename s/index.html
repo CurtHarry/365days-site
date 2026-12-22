@@ -3,76 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>365 Days: Growth</title>
-<!--
-  Share-link redirect for 365 Days: Growth (served at https://APP_DOMAIN/s).
-  No cookies, no analytics, no tracking scripts, no external requests (the font is served from this site).
-  The stores' own acquisition reports count the installs per campaign:
-    Google Play: referrer utm_source=share&utm_medium=card
-    App Store:   campaign token ct=share (needs your provider token, pt)
--->
-<link rel="preload" href="/fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<title>365 Days: Growth — Coming soon to Android and iPhone</title>
+<meta name="description" content="A little wisdom every day. A lifetime of growth. Coming soon to Android and iPhone.">
 <link rel="stylesheet" href="/fonts/roboto.css">
-<style>
-  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#ffffff; --accent:#1B5E20; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#f2f2f2; --bg:#121212; --accent:#9CCC65; } }
-  body { margin:0; font-family: Roboto, sans-serif;
-         background:var(--bg); color:var(--fg); }
-  main { max-width: 32rem; margin: 0 auto; padding: 3rem 1rem; text-align:center; }
-  h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
-  p  { font-size: 1.05rem; line-height: 1.5; }
-  .badges { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:2rem; }
-  .badge { display:inline-block; min-height:48px; padding:.85rem 1.4rem; border-radius:10px;
-           background:#000; color:#fff; text-decoration:none; font-weight:600; font-size:1rem; }
-  .badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-</style>
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png?v=3">
+<link rel="icon" href="/favicon.png?v=3">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+<style>
+:root{color-scheme:light dark;--bg:#fffdf8;--ink:#172f46;--accent:#225a45;--wash:#e3f2e5;--line:#d8ded7}
+@media(prefers-color-scheme:dark){:root{--bg:#101d26;--ink:#f9f7ee;--accent:#ade4bf;--wash:#203e35;--line:#415660}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.55 Roboto,system-ui,sans-serif}
+main{max-width:35rem;margin:auto;padding:clamp(1.25rem,5vh,3rem) 6%;text-align:center}
+img{display:block;margin:auto}
+h1{font-size:1.25rem;margin:.55rem 0}
+.tag{font:500 clamp(1.45rem,6.4vw,2.75rem)/1.16 Roboto,sans-serif;letter-spacing:-.025em;margin:1rem 0}
+strong{display:inline-block;padding:.45rem 1rem;border-radius:1rem;background:var(--wash);color:var(--accent);font-size:1rem}
+article{text-align:left;margin:1.6rem auto;border-block:1px solid var(--line);padding:.2rem 0}
+h2{font: 500 1.45rem Roboto,sans-serif;margin:0}
+a{color:var(--accent);display:inline-block;padding:.8rem}
+.follow{background:#174f88;color:white;text-decoration:none;padding:.85rem 1.6rem;border-radius:.7rem;font-weight:bold}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+footer{margin-top:1rem;font-size:1rem}
+</style>
 </head>
 <body>
 <main>
-  <h1>365 Days: Growth</h1>
-  <p>A little wisdom every day. A lifetime of growth.</p>
-  <p id="status" aria-live="polite">Choose your store:</p>
-  <div class="badges">
-    <a class="badge" id="play" href="#">Get it on Google Play</a>
-    <a class="badge" id="apple" href="#">Download on the App Store</a>
-  </div>
+<img src="/logo.png?v=3" width="88" height="88" alt="">
+<h1>365 Days: Growth</h1>
+<p class="tag">A little wisdom every day.<br>A lifetime of growth.</p>
+<strong>Coming soon to Android and iPhone.</strong>
+<article>
+<p>Sometimes, a few words are all it takes to see things differently.</p>
+<p>Discover more than 1,700 sayings from people and cultures around the world. Listen to their wisdom, explore the stories behind their words and reflect on what they mean to you.</p>
+<p>Keep a personal journal, set meaningful goals and discover how small, everyday reflections can contribute to lasting growth.</p>
+</article>
+<h2>Your journey can begin today.</h2>
+<p>Join us on Facebook for inspiration, reflections, previews and news of our launch.</p>
+<a class="follow" href="https://www.facebook.com/61597307152419/" rel="noreferrer">Follow us on Facebook</a>
+<footer><a href="/privacy/">Privacy policy</a></footer>
 </main>
-<script>
-  // ── Store settings: the only values to edit ─────────────────────────────
-  var ANDROID_PACKAGE = "com.wealth.days365";
-  var APP_STORE_ID    = "APP-STORE-ID";     // digits only, from App Store Connect
-  var PROVIDER_TOKEN  = "PROVIDER-TOKEN";   // App Store Connect > App Analytics > campaign link
-  // ────────────────────────────────────────────────────────────────────────
-  var play = "https://play.google.com/store/apps/details?id=" + ANDROID_PACKAGE +
-             "&referrer=" + encodeURIComponent("utm_source=share&utm_medium=card");
-  var apple = "https://apps.apple.com/app/apple-store/id" + APP_STORE_ID +
-              "?pt=" + encodeURIComponent(PROVIDER_TOKEN) + "&ct=share&mt=8";
-  // The App Store button only appears once the real App Store ID is filled in.
-  var hasAppStore = /^\d+$/.test(APP_STORE_ID);
-  document.getElementById("play").href = play;
-  var appleBtn = document.getElementById("apple");
-  if (hasAppStore) { appleBtn.href = apple; } else { appleBtn.remove(); }
-
-  var ua = navigator.userAgent || "";
-  var isAndroid = /Android/i.test(ua);
-  // iPadOS reports itself as a Mac; a touch screen gives it away.
-  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-              (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var status = document.getElementById("status");
-  if (isAndroid) {
-    status.textContent = "Opening Google Play…";
-    window.location.replace(play);
-  } else if (isIOS && hasAppStore) {
-    status.textContent = "Opening the App Store…";
-    window.location.replace(apple);
-  } else if (isIOS) {
-    status.textContent = "Coming soon to iPhone and iPad. Available now on Android:";
-  } else if (!hasAppStore) {
-    status.textContent = "Available on Android:";
-  }
-</script>
 </body>
 </html>
